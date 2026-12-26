@@ -3,7 +3,7 @@
         xmlns:g="using:FFTSaveEdit"
         x:Class="FFTSaveEdit.MainWindow"
         x:DataType="g:MainViewModel"
-        Title="{Binding WindowTitle}"
+        Title="{Binding WindowTitle}" Icon="avares://FFTSaveEdit/Assets/app.png"
         Width="1180" Height="800" MinWidth="980" MinHeight="600"
         Background="{StaticResource Stone}">
   <DockPanel>

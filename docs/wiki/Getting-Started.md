@@ -14,6 +14,30 @@ To open a card right away, add its path:
 dotnet run --project src/FFTSaveEdit -- path/to/card.mcd
 ```
 
+## Build an app
+
+`build.sh` makes apps that include .NET, so nothing has to be installed to use them:
+
+```bash
+./build.sh
+```
+
+The packages appear in `artifacts/`. To build only some, name them:
+
+```bash
+./build.sh osx-arm64
+```
+
+| Name | For |
+| --- | --- |
+| `osx-arm64` | Mac with Apple Silicon |
+| `osx-x64` | Mac with an Intel processor |
+| `win-x64` | Windows |
+| `linux-x64` | Linux |
+
+The Mac apps can only be built on a Mac. They are not signed with an Apple developer account, so macOS warns when someone
+opens a downloaded copy. An app you built yourself opens normally.
+
 ## Open a card
 
 Choose **Open…** (Ctrl+O, or ⌘O on a Mac) and pick a card image. It must be a raw image of exactly 128 KB (131 072 bytes),
