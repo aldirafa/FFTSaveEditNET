@@ -1,0 +1,30 @@
+# How it is built
+
+VB.NET, [Avalonia](https://avaloniaui.net) for the interface, and [PSXMCL](https://github.com/aldirafa/PSXMCL) (F#) to
+read and write the card.
+
+| Folder | Contents |
+| --- | --- |
+| `src/FFTSaveEdit/GameData` | Lists for the drop-downs, and name encoding |
+| `src/FFTSaveEdit/ViewModels` | Editing rules and saving |
+| `src/FFTSaveEdit/Views` | Windows and styles |
+| `tests/FFTSaveEdit.Tests` | Tests, with a sample card |
+
+## How an edit travels
+
+1. PSXMCL turns the card into immutable F# records.
+2. A setter in `UnitViewModel` makes an edited copy with a `With...` helper and hands it to `SaveSlotViewModel`.
+3. `SaveSlotViewModel` keeps the original and the current record. The save counts as edited when the two differ.
+4. `MainViewModel.Save` puts every edited save into the card and writes the file.
+
+## Tests
+
+```bash
+dotnet test
+```
+
+The window tests run the real interface without a screen. One of them visits every unit and tab and checks that looking
+changes nothing. To keep pictures of the tabs, set `FFT_SCREENSHOTS` to an existing folder.
+
+How the F# library feels from VB is described in
+[the notes](https://github.com/aldirafa/FFTSaveEditNET/blob/main/docs/fsharp-from-vb.md).
