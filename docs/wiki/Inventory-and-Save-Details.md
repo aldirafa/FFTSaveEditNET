@@ -12,12 +12,12 @@ left alone.
 
 | Field | Note |
 | --- | --- |
+| War funds | The party's gil, up to 99 999 999, the most the game allows |
 | World map location | Where the party stands on the map |
 | Month, Day | The date in the game |
 | Hours, Minutes, Seconds | Play time |
 
 The play time is also part of the save's title on the memory card. The editor does not change that title.
 
-## Not editable yet
-
-War funds (gil): where the save stores them is still being worked out.
+The save holds the location and the date twice. The editor changes only the copy in the save's header, and it is not known
+yet which copy the game uses, so these two edits may not show up in the game.

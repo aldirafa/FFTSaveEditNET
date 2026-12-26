@@ -149,6 +149,17 @@ Public Class SaveSlotViewModel
 
     ' ── Save details ───────────────────────────────────────────────────────────
 
+    ''' <summary>The party's gil.</summary>
+    Public Property WarFunds As Long
+        Get
+            Return _data.WarFunds
+        End Get
+        Set(value As Long)
+            Update(WithWarFunds(CUInt(Math.Clamp(value, 0L, CLng(MaxWarFunds))), _data))
+            RaiseChanged()
+        End Set
+    End Property
+
     Public Property Location As Choice
         Get
             Return Catalog.Find(Catalog.Locations, _data.MapPosition)
