@@ -8,6 +8,7 @@ read and write the card.
 | `src/FFTSaveEdit/GameData` | Lists for the drop-downs, and name encoding |
 | `src/FFTSaveEdit/ViewModels` | Editing rules and saving |
 | `src/FFTSaveEdit/Views` | Windows and styles |
+| `src/FFTSaveEdit/Assets` | The app icon |
 | `tests/FFTSaveEdit.Tests` | Tests, with a sample card |
 
 ## How an edit travels
@@ -16,6 +17,11 @@ read and write the card.
 2. A setter in `UnitViewModel` makes an edited copy with a `With...` helper and hands it to `SaveSlotViewModel`.
 3. `SaveSlotViewModel` keeps the original and the current record. The save counts as edited when the two differ.
 4. `MainViewModel.Save` puts every edited save into the card and writes the file.
+
+## Icon and version
+
+The icon is drawn in `src/FFTSaveEdit/Assets/app.svg`. After changing it, run `./icon.sh` on a Mac to make the other
+formats again. The version number is in `src/FFTSaveEdit/FFTSaveEdit.vbproj`; `build.sh` puts it in the package names.
 
 ## Tests
 

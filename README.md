@@ -32,6 +32,9 @@ cd FFTSaveEditNET
 dotnet run --project src/FFTSaveEdit
 ```
 
+To get an app you can keep and start with a double-click, run `./build.sh`. It makes packages for macOS, Windows and Linux
+in `artifacts/`; [more about it](https://github.com/aldirafa/FFTSaveEditNET/wiki/Getting-Started#build-an-app).
+
 No card at hand? Open `tests/FFTSaveEdit.Tests/Data/sample.mcd`.
 
 ## What you can change
