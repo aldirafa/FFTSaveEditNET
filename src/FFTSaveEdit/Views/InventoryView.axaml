@@ -1,0 +1,44 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:g="using:FFTSaveEdit"
+             x:Class="FFTSaveEdit.InventoryView"
+             x:DataType="g:SaveSlotViewModel">
+  <DockPanel Margin="20">
+    <Grid DockPanel.Dock="Top" ColumnDefinitions="*,180,Auto" ColumnSpacing="12" Margin="0,0,0,12">
+      <TextBox Text="{Binding ItemFilter}" PlaceholderText="Find an item" AutomationProperties.Name="Find an item" />
+      <ComboBox Grid.Column="1" ItemsSource="{x:Static g:SaveSlotViewModel.ItemCategories}" SelectedItem="{Binding ItemCategory}" AutomationProperties.Name="Category" />
+      <Button Grid.Column="2" Content="Set listed items to 99" Click="OnFillListedItems" />
+    </Grid>
+    <Border Classes="panel" Padding="0">
+      <DockPanel>
+        <Grid DockPanel.Dock="Top" ColumnDefinitions="40,*,130,150,150" ColumnSpacing="12" Margin="16,12,28,4">
+          <TextBlock Classes="label" Text="ID" />
+          <TextBlock Grid.Column="1" Classes="label" Text="Item" />
+          <TextBlock Grid.Column="2" Classes="label" Text="Category" />
+          <TextBlock Grid.Column="3" Classes="label" Text="Party" />
+          <TextBlock Grid.Column="4" Classes="label" Text="Fur shop" />
+        </Grid>
+        <ScrollViewer>
+          <ItemsControl ItemsSource="{Binding Items}">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <VirtualizingStackPanel />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="g:ItemRowViewModel">
+                <Grid ColumnDefinitions="40,*,130,150,150" ColumnSpacing="12" Margin="16,3,28,3">
+                  <TextBlock Classes="id" Text="{Binding Hex}" />
+                  <TextBlock Grid.Column="1" Text="{Binding Name}" VerticalAlignment="Center" />
+                  <TextBlock Grid.Column="2" Text="{Binding Category}" VerticalAlignment="Center" Foreground="{StaticResource InkSoft}" />
+                  <NumericUpDown Grid.Column="3" Value="{Binding Quantity}" Minimum="0" Maximum="255" AutomationProperties.Name="Party" />
+                  <NumericUpDown Grid.Column="4" Value="{Binding FurShopQuantity}" Minimum="0" Maximum="255" AutomationProperties.Name="Fur shop" />
+                </Grid>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </ScrollViewer>
+      </DockPanel>
+    </Border>
+  </DockPanel>
+</UserControl>

@@ -1,0 +1,14 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="FFTSaveEdit.UnsavedDialog"
+        Title="Unsaved changes" SizeToContent="Height" Width="420" CanResize="False"
+        WindowStartupLocation="CenterOwner" Background="{StaticResource StoneLight}">
+  <StackPanel Margin="20" Spacing="20">
+    <TextBlock Text="This card has changes that are not saved yet." TextWrapping="Wrap" />
+    <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+      <Button Content="Cancel" Click="OnCancel" IsCancel="True" />
+      <Button Content="Discard changes" Click="OnDiscard" />
+      <Button Content="Save" Click="OnSave" IsDefault="True" Classes="accent" />
+    </StackPanel>
+  </StackPanel>
+</Window>

@@ -1,0 +1,124 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:g="using:FFTSaveEdit"
+             x:Class="FFTSaveEdit.UnitView"
+             x:DataType="g:UnitViewModel">
+  <UserControl.Resources>
+    <DataTemplate x:Key="ChoiceTemplate" x:DataType="g:Choice">
+      <StackPanel Orientation="Horizontal" Spacing="8">
+        <TextBlock Text="{Binding Name}" />
+        <TextBlock Classes="id" Text="{Binding Hex}" />
+      </StackPanel>
+    </DataTemplate>
+  </UserControl.Resources>
+
+  <ScrollViewer>
+    <StackPanel Margin="20" Spacing="16">
+
+      <Border Classes="panel">
+        <StackPanel Spacing="12">
+          <Grid ColumnDefinitions="*,*,*,*" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="12">
+            <StackPanel><TextBlock Classes="label" Text="Name" /><TextBox Text="{Binding Name, UpdateSourceTrigger=LostFocus}" MaxLength="{x:Static g:NameText.MaxLength}" AutomationProperties.Name="Name" /></StackPanel>
+            <StackPanel Grid.Row="0" Grid.Column="1"><TextBlock Classes="label" Text="Job" /><ComboBox ItemsSource="{x:Static g:Catalog.Jobs}" SelectedItem="{Binding Job}" ItemTemplate="{StaticResource ChoiceTemplate}" AutomationProperties.Name="Job" /></StackPanel>
+            <StackPanel Grid.Row="0" Grid.Column="2"><TextBlock Classes="label" Text="Zodiac" /><ComboBox ItemsSource="{x:Static g:UnitViewModel.ZodiacChoices}" SelectedItem="{Binding Zodiac}" AutomationProperties.Name="Zodiac" /></StackPanel>
+            <StackPanel Grid.Row="0" Grid.Column="3"><TextBlock Classes="label" Text="Experience" /><NumericUpDown Value="{Binding Experience}" Minimum="0" Maximum="99" AutomationProperties.Name="Experience" /></StackPanel>
+            <StackPanel Grid.Row="1" Grid.Column="0"><TextBlock Classes="label" Text="Level" /><NumericUpDown Value="{Binding Level}" Minimum="1" Maximum="99" AutomationProperties.Name="Level" /></StackPanel>
+            <StackPanel Grid.Row="1" Grid.Column="1"><TextBlock Classes="label" Text="Brave" /><NumericUpDown Value="{Binding Brave}" Minimum="0" Maximum="100" AutomationProperties.Name="Brave" /></StackPanel>
+            <StackPanel Grid.Row="1" Grid.Column="2"><TextBlock Classes="label" Text="Faith" /><NumericUpDown Value="{Binding Faith}" Minimum="0" Maximum="100" AutomationProperties.Name="Faith" /></StackPanel>
+          </Grid>
+          <CheckBox IsChecked="{Binding RecalculateStats}" Content="Recalculate stats when the level changes" />
+          <TextBlock Text="{Binding Warning}" IsVisible="{Binding HasWarning}" Foreground="{StaticResource AttackTile}" TextWrapping="Wrap" />
+        </StackPanel>
+      </Border>
+
+      <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
+        <Border Classes="panel">
+          <StackPanel>
+            <TextBlock Classes="section" Text="Stats" />
+            <Grid ColumnDefinitions="*,Auto,150" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto" ColumnSpacing="16" RowSpacing="6">
+              <TextBlock Grid.Column="1" Classes="label" Text="In game" />
+              <TextBlock Grid.Column="2" Classes="label" Text="Stored value" />
+              <TextBlock Grid.Row="1" Text="HP" VerticalAlignment="Center" />
+              <TextBlock Grid.Row="1" Grid.Column="1" Classes="value" Text="{Binding Hp}" VerticalAlignment="Center" />
+              <NumericUpDown Grid.Row="1" Grid.Column="2" Value="{Binding RawHp}" Minimum="0" Maximum="16777215" Increment="16384" AutomationProperties.Name="Raw HP" />
+              <TextBlock Grid.Row="2" Text="MP" VerticalAlignment="Center" />
+              <TextBlock Grid.Row="2" Grid.Column="1" Classes="value" Text="{Binding Mp}" VerticalAlignment="Center" />
+              <NumericUpDown Grid.Row="2" Grid.Column="2" Value="{Binding RawMp}" Minimum="0" Maximum="16777215" Increment="16384" AutomationProperties.Name="Raw MP" />
+              <TextBlock Grid.Row="3" Text="Speed" VerticalAlignment="Center" />
+              <TextBlock Grid.Row="3" Grid.Column="1" Classes="value" Text="{Binding Speed}" VerticalAlignment="Center" />
+              <NumericUpDown Grid.Row="3" Grid.Column="2" Value="{Binding RawSpeed}" Minimum="0" Maximum="16777215" Increment="16384" AutomationProperties.Name="Raw Speed" />
+              <TextBlock Grid.Row="4" Text="Physical attack" VerticalAlignment="Center" />
+              <TextBlock Grid.Row="4" Grid.Column="1" Classes="value" Text="{Binding Pa}" VerticalAlignment="Center" />
+              <NumericUpDown Grid.Row="4" Grid.Column="2" Value="{Binding RawPa}" Minimum="0" Maximum="16777215" Increment="16384" AutomationProperties.Name="Raw Physical attack" />
+              <TextBlock Grid.Row="5" Text="Magic attack" VerticalAlignment="Center" />
+              <TextBlock Grid.Row="5" Grid.Column="1" Classes="value" Text="{Binding Ma}" VerticalAlignment="Center" />
+              <NumericUpDown Grid.Row="5" Grid.Column="2" Value="{Binding RawMa}" Minimum="0" Maximum="16777215" Increment="16384" AutomationProperties.Name="Raw Magic attack" />
+              <TextBlock Grid.Row="6" Text="Move" VerticalAlignment="Center" />
+              <TextBlock Grid.Row="6" Grid.Column="1" Classes="value" Text="{Binding Move}" VerticalAlignment="Center" />
+              <TextBlock Grid.Row="7" Text="Jump" VerticalAlignment="Center" />
+              <TextBlock Grid.Row="7" Grid.Column="1" Classes="value" Text="{Binding Jump}" VerticalAlignment="Center" />
+            </Grid>
+          </StackPanel>
+        </Border>
+
+        <StackPanel Grid.Column="1" Spacing="16">
+          <Border Classes="panel">
+            <StackPanel>
+              <TextBlock Classes="section" Text="Equipment" />
+              <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto,Auto" ColumnSpacing="12" RowSpacing="10">
+                <StackPanel Grid.Row="0" Grid.Column="0"><TextBlock Classes="label" Text="Right hand weapon" /><ComboBox ItemsSource="{x:Static g:Catalog.Weapons}" SelectedItem="{Binding RightWeapon}" ItemTemplate="{StaticResource ChoiceTemplate}" AutomationProperties.Name="Right hand weapon" /></StackPanel>
+                <StackPanel Grid.Row="0" Grid.Column="1"><TextBlock Classes="label" Text="Right hand shield" /><ComboBox ItemsSource="{x:Static g:Catalog.Shields}" SelectedItem="{Binding RightShield}" ItemTemplate="{StaticResource ChoiceTemplate}" AutomationProperties.Name="Right hand shield" /></StackPanel>
+                <StackPanel Grid.Row="1" Grid.Column="0"><TextBlock Classes="label" Text="Left hand weapon" /><ComboBox ItemsSource="{x:Static g:Catalog.Weapons}" SelectedItem="{Binding LeftWeapon}" ItemTemplate="{StaticResource ChoiceTemplate}" AutomationProperties.Name="Left hand weapon" /></StackPanel>
+                <StackPanel Grid.Row="1" Grid.Column="1"><TextBlock Classes="label" Text="Left hand shield" /><ComboBox ItemsSource="{x:Static g:Catalog.Shields}" SelectedItem="{Binding LeftShield}" ItemTemplate="{StaticResource ChoiceTemplate}" AutomationProperties.Name="Left hand shield" /></StackPanel>
+                <StackPanel Grid.Row="2" Grid.Column="0"><TextBlock Classes="label" Text="Head" /><ComboBox ItemsSource="{x:Static g:Catalog.Helmets}" SelectedItem="{Binding Head}" ItemTemplate="{StaticResource ChoiceTemplate}" AutomationProperties.Name="Head" /></StackPanel>
+                <StackPanel Grid.Row="2" Grid.Column="1"><TextBlock Classes="label" Text="Body" /><ComboBox ItemsSource="{x:Static g:Catalog.Armor}" SelectedItem="{Binding Body}" ItemTemplate="{StaticResource ChoiceTemplate}" AutomationProperties.Name="Body" /></StackPanel>
+                <StackPanel Grid.Row="3" Grid.Column="0"><TextBlock Classes="label" Text="Accessory" /><ComboBox ItemsSource="{x:Static g:Catalog.Accessories}" SelectedItem="{Binding Accessory}" ItemTemplate="{StaticResource ChoiceTemplate}" AutomationProperties.Name="Accessory" /></StackPanel>
+              </Grid>
+            </StackPanel>
+          </Border>
+          <Border Classes="panel">
+            <StackPanel>
+              <TextBlock Classes="section" Text="Abilities" />
+              <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="10">
+                <StackPanel Grid.Row="0" Grid.Column="0"><TextBlock Classes="label" Text="Secondary skillset" /><ComboBox ItemsSource="{x:Static g:Catalog.Skillsets}" SelectedItem="{Binding SecondarySkillset}" ItemTemplate="{StaticResource ChoiceTemplate}" AutomationProperties.Name="Secondary skillset" /></StackPanel>
+                <StackPanel Grid.Row="0" Grid.Column="1"><TextBlock Classes="label" Text="Reaction" /><ComboBox ItemsSource="{x:Static g:Catalog.Reactions}" SelectedItem="{Binding Reaction}" ItemTemplate="{StaticResource ChoiceTemplate}" AutomationProperties.Name="Reaction" /></StackPanel>
+                <StackPanel Grid.Row="1" Grid.Column="0"><TextBlock Classes="label" Text="Support" /><ComboBox ItemsSource="{x:Static g:Catalog.Supports}" SelectedItem="{Binding Support}" ItemTemplate="{StaticResource ChoiceTemplate}" AutomationProperties.Name="Support" /></StackPanel>
+                <StackPanel Grid.Row="1" Grid.Column="1"><TextBlock Classes="label" Text="Movement" /><ComboBox ItemsSource="{x:Static g:Catalog.Movements}" SelectedItem="{Binding Movement}" ItemTemplate="{StaticResource ChoiceTemplate}" AutomationProperties.Name="Movement" /></StackPanel>
+              </Grid>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+      </Grid>
+
+      <Border Classes="panel" IsVisible="{Binding IsHuman}">
+        <StackPanel>
+          <Grid ColumnDefinitions="*,Auto">
+            <TextBlock Classes="section" Text="Jobs" />
+            <Button Grid.Column="1" Content="Master all jobs" Click="OnMasterAllJobs" VerticalAlignment="Top" />
+          </Grid>
+          <Grid ColumnDefinitions="*,90,130,150,150" ColumnSpacing="12">
+            <TextBlock Classes="label" Text="Job" />
+            <TextBlock Grid.Column="1" Classes="label" Text="Unlocked" />
+            <TextBlock Grid.Column="2" Classes="label" Text="Level" />
+            <TextBlock Grid.Column="3" Classes="label" Text="JP to spend" />
+            <TextBlock Grid.Column="4" Classes="label" Text="Total JP" />
+          </Grid>
+          <ItemsControl ItemsSource="{Binding Jobs}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="g:JobRowViewModel">
+                <Grid ColumnDefinitions="*,90,130,150,150" ColumnSpacing="12" Margin="0,3">
+                  <TextBlock Text="{Binding Name}" VerticalAlignment="Center" />
+                  <CheckBox Grid.Column="1" IsChecked="{Binding Unlocked}" AutomationProperties.Name="Unlocked" />
+                  <NumericUpDown Grid.Column="2" Value="{Binding Level}" Minimum="0" Maximum="8" AutomationProperties.Name="Job level" />
+                  <NumericUpDown Grid.Column="3" Value="{Binding Jp}" Minimum="0" Maximum="9999" Increment="100" AutomationProperties.Name="JP to spend" />
+                  <NumericUpDown Grid.Column="4" Value="{Binding TotalJp}" Minimum="0" Maximum="9999" Increment="100" AutomationProperties.Name="Total JP" />
+                </Grid>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </Border>
+
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

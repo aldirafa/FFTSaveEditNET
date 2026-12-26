@@ -1,0 +1,27 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="FFTSaveEdit.App"
+             Name="FFT Save Editor"
+             RequestedThemeVariant="Light">
+  <Application.Resources>
+    <!-- Stone and ink from the game's menus; blue and red from its move and attack tiles. -->
+    <SolidColorBrush x:Key="Ink" Color="#2B2620" />
+    <SolidColorBrush x:Key="InkSoft" Color="#665C4D" />
+    <SolidColorBrush x:Key="Stone" Color="#D3CCB8" />
+    <SolidColorBrush x:Key="StoneLight" Color="#E4DECE" />
+    <SolidColorBrush x:Key="Edge" Color="#A89D85" />
+    <SolidColorBrush x:Key="Slate" Color="#2F2C29" />
+    <SolidColorBrush x:Key="SlateText" Color="#E9E2D0" />
+    <SolidColorBrush x:Key="SlateTextSoft" Color="#B3A992" />
+    <SolidColorBrush x:Key="MoveTile" Color="#2D4F86" />
+    <SolidColorBrush x:Key="AttackTile" Color="#9A352A" />
+  </Application.Resources>
+  <Application.Styles>
+    <FluentTheme>
+      <FluentTheme.Palettes>
+        <ColorPaletteResources x:Key="Light" Accent="#2D4F86" RegionColor="#D3CCB8" ErrorText="#9A352A" />
+      </FluentTheme.Palettes>
+    </FluentTheme>
+    <StyleInclude Source="avares://FFTSaveEdit/Views/Styles.axaml" />
+  </Application.Styles>
+</Application>

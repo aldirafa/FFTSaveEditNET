@@ -1,0 +1,97 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:g="using:FFTSaveEdit"
+        x:Class="FFTSaveEdit.MainWindow"
+        x:DataType="g:MainViewModel"
+        Title="{Binding WindowTitle}"
+        Width="1180" Height="800" MinWidth="980" MinHeight="600"
+        Background="{StaticResource Stone}">
+  <DockPanel>
+
+    <Border DockPanel.Dock="Top" Background="{StaticResource Slate}" Padding="14,10">
+      <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="16">
+        <ThemeVariantScope RequestedThemeVariant="Dark">
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <Button Content="Open…" Click="OnOpen" HotKey="{x:Static g:MainWindow.OpenGesture}" />
+            <Button Content="Save" Click="OnSave" IsEnabled="{Binding HasCard}" HotKey="{x:Static g:MainWindow.SaveGesture}" />
+            <Button Content="Save as…" Click="OnSaveAs" IsEnabled="{Binding HasCard}" />
+          </StackPanel>
+        </ThemeVariantScope>
+        <ComboBox Grid.Column="2" Width="260" IsVisible="{Binding HasCard}" ItemsSource="{Binding Slots}" SelectedItem="{Binding SelectedSlot}" AutomationProperties.Name="Save on this card">
+          <ComboBox.ItemTemplate>
+            <DataTemplate x:DataType="g:SaveSlotViewModel">
+              <TextBlock Text="{Binding Title}" />
+            </DataTemplate>
+          </ComboBox.ItemTemplate>
+        </ComboBox>
+      </Grid>
+    </Border>
+
+    <Border DockPanel.Dock="Bottom" Padding="14,6" BorderBrush="{StaticResource Edge}" BorderThickness="0,1,0,0">
+      <TextBlock Text="{Binding Status}" FontSize="12" TextTrimming="CharacterEllipsis" Classes.error="{Binding IsError}">
+        <TextBlock.Styles>
+          <Style Selector="TextBlock"><Setter Property="Foreground" Value="{StaticResource InkSoft}" /></Style>
+          <Style Selector="TextBlock.error"><Setter Property="Foreground" Value="{StaticResource AttackTile}" /></Style>
+        </TextBlock.Styles>
+      </TextBlock>
+    </Border>
+
+    <Panel>
+      <StackPanel IsVisible="{Binding !HasCard}" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="14" MaxWidth="420">
+        <TextBlock Text="No memory card open" FontSize="24" FontWeight="SemiBold" HorizontalAlignment="Center" />
+        <TextBlock Text="Open a 128 KB raw card image (.mcd, .mcr, .mc) that has a Final Fantasy Tactics save." TextWrapping="Wrap" TextAlignment="Center" Foreground="{StaticResource InkSoft}" />
+        <Button Content="Open memory card…" Click="OnOpen" Classes="accent" HorizontalAlignment="Center" />
+      </StackPanel>
+
+      <Panel IsVisible="{Binding HasCard}">
+        <TabControl DataContext="{Binding SelectedSlot}" x:DataType="g:SaveSlotViewModel" Padding="0">
+          <TabItem Header="Party">
+            <Grid ColumnDefinitions="230,*">
+              <Border Background="{StaticResource Slate}">
+                <ListBox Classes="roster" ItemsSource="{Binding Units}" SelectedItem="{Binding SelectedUnit}" AutomationProperties.Name="Party">
+                  <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="g:UnitViewModel">
+                      <Grid ColumnDefinitions="30,*">
+                        <TextBlock Text="{Binding ZodiacGlyph}" FontFamily="Apple Symbols, Segoe UI Symbol, DejaVu Sans" FontSize="22" VerticalAlignment="Center" />
+                        <StackPanel Grid.Column="1">
+                          <TextBlock Text="{Binding Name}" />
+                          <TextBlock Classes="job" Text="{Binding Summary}" TextTrimming="CharacterEllipsis" />
+                        </StackPanel>
+                      </Grid>
+                    </DataTemplate>
+                  </ListBox.ItemTemplate>
+                </ListBox>
+              </Border>
+              <g:UnitView Grid.Column="1" DataContext="{Binding SelectedUnit}" />
+            </Grid>
+          </TabItem>
+
+          <TabItem Header="Inventory">
+            <g:InventoryView />
+          </TabItem>
+
+          <TabItem Header="Save details">
+            <Border Classes="panel" Margin="20" Width="520" HorizontalAlignment="Left" VerticalAlignment="Top">
+              <StackPanel Spacing="16">
+                <StackPanel>
+                  <TextBlock Classes="label" Text="World map location" />
+                  <ComboBox ItemsSource="{x:Static g:Catalog.Locations}" SelectedItem="{Binding Location}" AutomationProperties.Name="World map location" />
+                </StackPanel>
+                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="12">
+                  <StackPanel><TextBlock Classes="label" Text="Month" /><NumericUpDown Value="{Binding Month}" Minimum="1" Maximum="12" AutomationProperties.Name="Month" /></StackPanel>
+                  <StackPanel Grid.Column="1"><TextBlock Classes="label" Text="Day" /><NumericUpDown Value="{Binding Day}" Minimum="1" Maximum="31" AutomationProperties.Name="Day" /></StackPanel>
+                </Grid>
+                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="12">
+                  <StackPanel><TextBlock Classes="label" Text="Hours played" /><NumericUpDown Value="{Binding Hours}" Minimum="0" Maximum="999" AutomationProperties.Name="Hours played" /></StackPanel>
+                  <StackPanel Grid.Column="1"><TextBlock Classes="label" Text="Minutes" /><NumericUpDown Value="{Binding Minutes}" Minimum="0" Maximum="59" AutomationProperties.Name="Minutes" /></StackPanel>
+                  <StackPanel Grid.Column="2"><TextBlock Classes="label" Text="Seconds" /><NumericUpDown Value="{Binding Seconds}" Minimum="0" Maximum="59" AutomationProperties.Name="Seconds" /></StackPanel>
+                </Grid>
+                <TextBlock Text="The time in the card's save title changes the next time you save in the game." TextWrapping="Wrap" Foreground="{StaticResource InkSoft}" FontSize="12" />
+              </StackPanel>
+            </Border>
+          </TabItem>
+        </TabControl>
+      </Panel>
+    </Panel>
+  </DockPanel>
+</Window>
