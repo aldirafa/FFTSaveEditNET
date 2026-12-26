@@ -1,6 +1,6 @@
 # Using PSXMCL (F#) from VB.NET
 
-Notes from building this editor against PSXMCL 0.3.2 (now 0.4.0), with `Option Strict On`.
+Notes from building this editor against PSXMCL 0.3.2 (now 0.4.1), with `Option Strict On`.
 
 **Verdict: comfortable.** The whole app uses the public API directly; no wrapper or C#/F# shim was needed.
 
@@ -41,6 +41,9 @@ Notes from building this editor against PSXMCL 0.3.2 (now 0.4.0), with `Option S
 4. **Job levels and unlock flags are packed bytes.** The unpacking in
    [`JobRowViewModel.vb`](../src/FFTSaveEdit/ViewModels/JobRowViewModel.vb) is format knowledge that belongs in the library.
 5. **War funds (gil) were not exposed.** They are at 0x1834 in the save data; 0.4.0 added `WarFunds` and `WithWarFunds`.
+6. **The game refused edited saves.** Each 128-byte frame has a parity bit at 0x0018 in the save data, and `ToSaveFile`
+   left those bits as they were. It also changed only the header copy of the date and location, which the game does not
+   load. 0.4.1 fixes both.
 
 ## Avalonia from VB
 
