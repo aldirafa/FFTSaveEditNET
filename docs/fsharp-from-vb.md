@@ -1,6 +1,6 @@
 # Using PSXMCL (F#) from VB.NET
 
-Notes from building this editor against PSXMCL 0.3.2, with `Option Strict On`.
+Notes from building this editor against PSXMCL 0.3.2 (now 0.4.0), with `Option Strict On`.
 
 **Verdict: comfortable.** The whole app uses the public API directly; no wrapper or C#/F# shim was needed.
 
@@ -34,12 +34,13 @@ Notes from building this editor against PSXMCL 0.3.2, with `Option Strict On`.
    `FE`, so the difference is probably harmless, but that is not tested in the game. This editor keeps the original last
    bytes, see [`NameText.vb`](../src/FFTSaveEdit/GameData/NameText.vb).
 2. **`GameTime` is in seconds.** 212740 is 59:05:40, exactly the time in the save's title; the second save matches too.
-   `GetGameTimeText` returns the bare number and could format it.
+   Since 0.3.3, `GetGameTimeClockText` formats it.
 3. **No names for abilities, skillsets, job slots and map locations.** They live in
    [`Catalog.vb`](../src/FFTSaveEdit/GameData/Catalog.vb) for now and would fit in `FinalFantasyTacticsStrings`.
+   Since 0.3.3 the library names abilities and most skillsets.
 4. **Job levels and unlock flags are packed bytes.** The unpacking in
    [`JobRowViewModel.vb`](../src/FFTSaveEdit/ViewModels/JobRowViewModel.vb) is format knowledge that belongs in the library.
-5. **War funds (gil) are not exposed**, so the editor cannot change them.
+5. **War funds (gil) were not exposed.** They are at 0x1834 in the save data; 0.4.0 added `WarFunds` and `WithWarFunds`.
 
 ## Avalonia from VB
 

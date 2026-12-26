@@ -74,6 +74,10 @@
             <Border Classes="panel" Margin="20" Width="520" HorizontalAlignment="Left" VerticalAlignment="Top">
               <StackPanel Spacing="16">
                 <StackPanel>
+                  <TextBlock Classes="label" Text="War funds (gil)" />
+                  <NumericUpDown Value="{Binding WarFunds}" Minimum="0" Maximum="99999999" Increment="1000" AutomationProperties.Name="War funds" />
+                </StackPanel>
+                <StackPanel>
                   <TextBlock Classes="label" Text="World map location" />
                   <ComboBox ItemsSource="{x:Static g:Catalog.Locations}" SelectedItem="{Binding Location}" AutomationProperties.Name="World map location" />
                 </StackPanel>

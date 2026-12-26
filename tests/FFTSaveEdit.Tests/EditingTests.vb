@@ -108,6 +108,19 @@ Public Class EditingTests
     End Sub
 
     <Fact>
+    Public Sub WarFundsMatchTheGameAndChangeOnlyTheirOwnBytes()
+        Dim main = _card.Open()
+        Assert.Equal({2995499L, 1283940L}, main.Slots.Select(Function(s) s.WarFunds))
+
+        main.SelectedSlot.WarFunds = 123456789
+        Assert.Equal(99999999L, main.SelectedSlot.WarFunds)
+        Assert.True(main.Save(_card.Path))
+
+        Assert.All(_card.ChangedOffsets(), Sub(offset) Assert.InRange(offset, FirstSaveData + &H1834, FirstSaveData + &H1837))
+        Assert.Equal({99999999L, 1283940L}, _card.Open().Slots.Select(Function(s) s.WarFunds))
+    End Sub
+
+    <Fact>
     Public Sub JobLevelFollowsTotalJp()
         Dim job = _card.Open().SelectedSlot.Units(1).Jobs(2)
 

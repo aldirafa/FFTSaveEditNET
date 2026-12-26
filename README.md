@@ -42,9 +42,7 @@ No card at hand? Open `tests/FFTSaveEdit.Tests/Data/sample.mcd`.
 - **Party:** name, job, zodiac, level, experience, Brave, Faith, stats, equipment and abilities, plus JP, level and
   unlock flag of every job.
 - **Inventory:** how many of each item the party owns and the fur shop holds.
-- **Save details:** world map location, date and play time.
-
-War funds (gil) cannot be edited yet: where the save stores them is still being worked out.
+- **Save details:** war funds (gil), world map location, date and play time.
 
 <details>
 <summary><b>See the Inventory tab</b></summary>
