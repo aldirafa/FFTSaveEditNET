@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/FFTSaveEdit/FFTSaveEdit.vbproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/FFTSaveEdit.Tests/FFTSaveEdit.Tests.vbproj" />
+  </Folder>
+</Solution>
