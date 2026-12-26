@@ -29,6 +29,31 @@ Public NotInheritable Class TestCard
         Return Enumerable.Range(0, now.Length).Where(Function(i) now(i) <> Original(i)).ToArray()
     End Function
 
+    ''' <summary>The changed offsets without the parity bits of the first save, which follow from the other changes.</summary>
+    Public Function EditedOffsets() As Integer()
+        Return ChangedOffsets().Where(Function(i) i < &H2118 OrElse i > &H211F).ToArray()
+    End Function
+
+    ''' <summary>
+    ''' The game's own check on loading, over the first saves of the card: every 128-byte frame from the fourth on
+    ''' has a bit that says whether its number of 1 bits is odd. Returns the frames that do not match.
+    ''' </summary>
+    Public Function FramesTheGameRejects(saveCount As Integer) As String()
+        Dim card = File.ReadAllBytes(Path)
+        Dim rejected As New List(Of String)
+
+        For block = 1 To saveCount
+            For frame = 3 To 63
+                Dim start = block * &H2000
+                Dim ones = card.Skip(start + frame * 128).Take(128).Sum(Function(b) Numerics.BitOperations.PopCount(b))
+                Dim stored = (card(start + &H118 + frame \ 8) >> (7 - frame Mod 8)) And 1
+                If ones Mod 2 <> stored Then rejected.Add($"save {block}, frame {frame}")
+            Next
+        Next
+
+        Return rejected.ToArray()
+    End Function
+
     Public Sub Dispose() Implements IDisposable.Dispose
         Directory.Delete(_folder, recursive:=True)
     End Sub

@@ -45,7 +45,7 @@ Public Class EditingTests
 
         Dim header = Enumerable.Range(FirstSaveData + 1, 15)
         Dim nickname = Enumerable.Range(FirstUnit + &HBE, 15)
-        Assert.All(_card.ChangedOffsets(), Sub(offset) Assert.Contains(offset, header.Concat(nickname)))
+        Assert.All(_card.EditedOffsets(), Sub(offset) Assert.Contains(offset, header.Concat(nickname)))
         Assert.Equal("Aldi 99", _card.Open().SelectedSlot.Units(0).Name)
     End Sub
 
@@ -57,7 +57,7 @@ Public Class EditingTests
         ramza.Level = 50
         main.Save(_card.Path)
 
-        Assert.Equal({FirstSaveData + &H13, FirstUnit + &H16}, _card.ChangedOffsets())
+        Assert.Equal({FirstSaveData + &H13, FirstUnit + &H16}, _card.EditedOffsets())
     End Sub
 
     <Fact>
@@ -116,8 +116,38 @@ Public Class EditingTests
         Assert.Equal(99999999L, main.SelectedSlot.WarFunds)
         Assert.True(main.Save(_card.Path))
 
-        Assert.All(_card.ChangedOffsets(), Sub(offset) Assert.InRange(offset, FirstSaveData + &H1834, FirstSaveData + &H1837))
+        Assert.All(_card.EditedOffsets(), Sub(offset) Assert.InRange(offset, FirstSaveData + &H1834, FirstSaveData + &H1837))
         Assert.Equal({99999999L, 1283940L}, _card.Open().Slots.Select(Function(s) s.WarFunds))
+    End Sub
+
+    <Fact>
+    Public Sub EditedSavesPassTheCheckOfTheGame()
+        Assert.Empty(_card.FramesTheGameRejects(2))
+        Dim main = _card.Open()
+
+        For brave = 1 To 10
+            For Each slot In main.Slots
+                slot.Units(brave).Brave = brave
+                slot.WarFunds = brave * 1001
+                slot.Items(brave).Quantity = brave
+            Next
+
+            Assert.True(main.Save(_card.Path))
+            Assert.Empty(_card.FramesTheGameRejects(2))
+        Next
+    End Sub
+
+    <Fact>
+    Public Sub DateAndLocationAreWrittenWhereTheGameLoadsThem()
+        Dim main = _card.Open()
+        main.SelectedSlot.Month = 4
+        main.SelectedSlot.Day = 22
+        main.SelectedSlot.Location = Catalog.Find(Catalog.Locations, 24)
+        Assert.True(main.Save(_card.Path))
+
+        Dim card = File.ReadAllBytes(_card.Path)
+        Assert.Equal((4, 22, 24), (BitConverter.ToInt32(card, FirstSaveData + &H183C), BitConverter.ToInt32(card, FirstSaveData + &H1840), BitConverter.ToInt32(card, FirstSaveData + &H1848)))
+        Assert.Equal({CByte(4), CByte(22), CByte(24)}, card.Skip(FirstSaveData + &H14).Take(3))
     End Sub
 
     <Fact>

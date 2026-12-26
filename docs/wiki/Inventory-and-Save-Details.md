@@ -19,5 +19,5 @@ left alone.
 
 The play time is also part of the save's title on the memory card. The editor does not change that title.
 
-The save holds the location and the date twice. The editor changes only the copy in the save's header, and it is not known
-yet which copy the game uses, so these two edits may not show up in the game.
+The save holds the location and the date twice: once in its header, for the list of saves, and once where the game loads them
+from. The editor changes both.
