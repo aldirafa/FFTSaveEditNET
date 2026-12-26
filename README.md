@@ -52,7 +52,7 @@ No card at hand? Open `tests/FFTSaveEdit.Tests/Data/sample.mcd`.
 
 ## Your save is safe
 
-- Saving over a card first keeps the original next to it as `<card>.bak`.
+- Every save over a card first keeps the version it replaces next to it, as `<card>.<date>-<time>.bak`.
 - Bytes the editor does not know are written back exactly as they were.
 - The editor allows combinations the game never would, such as equipment a job cannot wear. Edited cards have not been
   tested in the game yet, so try yours in an emulator first.

@@ -161,15 +161,25 @@ Public Class EditingTests
     End Sub
 
     <Fact>
-    Public Sub BackupKeepsTheFirstVersion()
-        Dim main = _card.Open()
+    Public Sub EverySaveKeepsTheVersionItReplaces()
+        Dim oldBackup = _card.Path & ".bak"
+        File.WriteAllText(oldBackup, "from another program")
 
-        For Each brave In {10, 20}
+        Dim main = _card.Open()
+        Dim replaced As New List(Of Byte())
+
+        For Each brave In {10, 20, 30}
+            replaced.Add(File.ReadAllBytes(_card.Path))
             main.SelectedSlot.Units(1).Brave = brave
-            main.Save(_card.Path)
+            Assert.True(main.Save(_card.Path))
         Next
 
-        Assert.Equal(_card.Original, File.ReadAllBytes(_card.Path & ".bak"))
+        Dim backups = Directory.GetFiles(Path.GetDirectoryName(_card.Path), Path.GetFileName(_card.Path) & ".*.bak").
+            Select(AddressOf File.ReadAllBytes).ToList()
+
+        Assert.Equal(3, backups.Count)
+        Assert.All(replaced, Sub(card) Assert.Contains(backups, Function(b) b.SequenceEqual(card)))
+        Assert.Equal("from another program", File.ReadAllText(oldBackup))
     End Sub
 
     <Fact>

@@ -91,17 +91,16 @@ Public Class MainViewModel
     End Function
 
     ''' <summary>
-    ''' Writes the card. Replacing an existing file first keeps a copy of it as .bak, unless one is already there,
-    ''' so the .bak is always the card as it was before the first edit.
+    ''' Writes the card. Replacing an existing file first keeps a copy of it under a new name with the date and time,
+    ''' so no backup is ever skipped or overwritten.
     ''' </summary>
     Public Function Save(path As String) As Boolean
         Dim tempPath = path & ".tmp"
 
         Try
             Dim edited = _slots.Aggregate(_card, Function(card, slot) slot.ApplyTo(card))
-            Dim backupPath = path & ".bak"
-            Dim backedUp = File.Exists(path) AndAlso Not File.Exists(backupPath)
-            If backedUp Then File.Copy(path, backupPath)
+            Dim backupPath = If(File.Exists(path), NewBackupPath(path), Nothing)
+            If backupPath IsNot Nothing Then File.Copy(path, backupPath)
 
             ' Write next to the target, then swap, so a failed write cannot leave half a card.
             MemoryCard.Write(tempPath, edited)
@@ -114,12 +113,26 @@ Public Class MainViewModel
                 slot.MarkSaved()
             Next
 
-            Report($"Saved {path}" & If(backedUp, $" (previous version kept as {IO.Path.GetFileName(backupPath)})", ""), isError:=False)
+            Report($"Saved {path}" & If(backupPath IsNot Nothing, $" (previous version kept as {IO.Path.GetFileName(backupPath)})", ""), isError:=False)
             Return True
         Catch ex As Exception When TypeOf ex Is IOException OrElse TypeOf ex Is UnauthorizedAccessException
             Report($"Could not save the card. {ex.Message}", isError:=True)
             Return False
         End Try
+    End Function
+
+    ''' <summary>For example "card.mcd.20261226-232105.bak", with a number added when that second already has one.</summary>
+    Private Shared Function NewBackupPath(path As String) As String
+        Dim stem = $"{path}.{Date.Now.ToString("yyyyMMdd-HHmmss", Globalization.CultureInfo.InvariantCulture)}"
+        Dim candidate = stem & ".bak"
+        Dim number = 2
+
+        While File.Exists(candidate)
+            candidate = $"{stem}-{number}.bak"
+            number += 1
+        End While
+
+        Return candidate
     End Function
 
     ''' <summary>FFT save names hold the game's own tag, for example "BATLWL-94221FFTA".</summary>

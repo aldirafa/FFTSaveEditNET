@@ -1,12 +1,12 @@
 # Backups and safety
 
-## The .bak file
+## The .bak files
 
-The first time you save over `card.mcd`, the editor copies the original to `card.mcd.bak`. Later saves leave that copy
-alone, so it is always the card from before the first edit.
+Every time you save over `card.mcd`, the editor first copies the card to a new file named after the date and time, such
+as `card.mcd.20261226-232105.bak`. It never overwrites or deletes a backup, including `.bak` files made by other programs.
 
-To go back, close the editor, delete the edited card and rename the `.bak` file to the original name. To start a new
-backup, move the old `.bak` file away.
+To go back, close the editor and the emulator, delete the edited card and rename the backup you want to the original name.
+The oldest backup is the card from before the first edit. Each one is 128 KB; delete those you no longer need.
 
 ## What is written
 
