@@ -66,6 +66,7 @@ jobs:
         run: |
           case ${{ matrix.platform }} in
             linux-*) tar -xzf FFTSaveEditor-*-${{ matrix.platform }}.tar.gz ;;
+            win-*) pwsh -NoProfile -Command 'Expand-Archive FFTSaveEditor-*-${{ matrix.platform }}.zip .' ;; # has no unzip
             *) unzip -q FFTSaveEditor-*-${{ matrix.platform }}.zip ;;
           esac
       - name: The app is still running after 15 seconds
