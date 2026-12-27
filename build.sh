@@ -40,7 +40,7 @@ publish() { # platform, folder, extra options
 }
 
 for platform in "${platforms[@]}"; do
-  echo "Building $platform…"
+  echo "Building $platform..."
   work=$out/$platform
   package=FFTSaveEditor-$version-$platform
   rm -rf "$work" "$out/$package.zip" "$out/$package.tar.gz"

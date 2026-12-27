@@ -1,6 +1,6 @@
 # Using PSXMCL (F#) from VB.NET
 
-Notes from building this editor against PSXMCL 0.3.2 (now 0.4.1), with `Option Strict On`.
+Notes from building this editor against PSXMCL 0.3.2 (now 0.5.0), with `Option Strict On`.
 
 **Verdict: comfortable.** The whole app uses the public API directly; no wrapper or C#/F# shim was needed.
 
@@ -43,7 +43,7 @@ Notes from building this editor against PSXMCL 0.3.2 (now 0.4.1), with `Option S
 5. **War funds (gil) were not exposed.** They are at 0x1834 in the save data; 0.4.0 added `WarFunds` and `WithWarFunds`.
 6. **The game refused edited saves.** Each 128-byte frame has a parity bit at 0x0018 in the save data, and `ToSaveFile`
    left those bits as they were. It also changed only the header copy of the date and location, which the game does not
-   load. 0.4.1 fixes both.
+   load. 0.4.1 fixes both, and 0.5.0 adds `IsParityValid` and `FixParity` for saves changed by other tools.
 
 ## Avalonia from VB
 

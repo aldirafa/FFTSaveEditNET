@@ -11,7 +11,8 @@ The oldest backup is the card from before the first edit. Each one is 128 KB; de
 ## What is written
 
 The editor writes a complete new file and then swaps it in, so a failed write does not damage the card. Only the values
-you changed, and the parity bits that go with them, are different. Saving without edits gives the same file, byte for byte; a test checks this.
+you changed, and the parity bits that go with them, are different. Saving without edits gives the same file, byte for
+byte; a test checks this.
 
 ## "Unable to load. Data may be damaged."
 
@@ -21,6 +22,5 @@ to a backup and make the edits again with a newer build.
 
 ## What is not checked
 
-A save with edited war funds, date, location, Brave and Faith was loaded in DuckStation with *The Lion War of the Lions*
-and showed the new values. Other edits have not been tried in the game. The editor also allows values the game would never produce, such as
-equipment a job cannot wear. Try an edited card in an emulator, on a copy, before you rely on it.
+Every kind of edit was tried in DuckStation with *The Lion War of the Lions*, and the saves loaded. Not every combination of
+values was. The editor also allows some the game would never produce, such as equipment a job cannot wear. Try an edited card in an emulator, on a copy, before you rely on it.

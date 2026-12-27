@@ -16,9 +16,24 @@ the stats the game will show while you edit.
   <img src="assets/readme/party.png" width="100%" alt="The Party tab: a roster on the left; name, job, level, stats, equipment and abilities of Ramza on the right.">
 </p>
 
-## Run it
+## Get it
 
-There is no ready-made download yet. With the [.NET 10 SDK](https://dotnet.microsoft.com/download) or later:
+Download the package for your computer from the [latest release](https://github.com/aldirafa/FFTSaveEditNET/releases/latest) and unpack it. Nothing else has to be
+installed.
+
+| Package ends in | For |
+| --- | --- |
+| `osx-arm64.zip` | Mac with Apple Silicon (M1 or later) |
+| `osx-x64.zip` | Mac with an Intel processor |
+| `win-x64.zip` | Windows |
+| `linux-x64.tar.gz` | Linux |
+
+The apps are not signed with a paid developer account, so macOS and Windows warn the first time. The wiki shows
+[how to open it anyway](https://github.com/aldirafa/FFTSaveEditNET/wiki/Getting-Started#download-the-app).
+
+### Run it from the source
+
+With the [.NET 10 SDK](https://dotnet.microsoft.com/download) or later:
 
 ```bash
 git clone https://github.com/aldirafa/FFTSaveEditNET.git
@@ -32,8 +47,7 @@ cd FFTSaveEditNET
 dotnet run --project src/FFTSaveEdit
 ```
 
-To get an app you can keep and start with a double-click, run `./build.sh`. It makes packages for macOS, Windows and Linux
-in `artifacts/`; [more about it](https://github.com/aldirafa/FFTSaveEditNET/wiki/Getting-Started#build-an-app).
+`./build.sh` makes the same packages as the release in `artifacts/`; [more about it](https://github.com/aldirafa/FFTSaveEditNET/wiki/Getting-Started#build-an-app).
 
 No card at hand? Open `tests/FFTSaveEdit.Tests/Data/sample.mcd`.
 
@@ -55,8 +69,8 @@ No card at hand? Open `tests/FFTSaveEdit.Tests/Data/sample.mcd`.
 - Every save over a card first keeps the version it replaces next to it, as `<card>.<date>-<time>.bak`.
 - Bytes the editor does not know are written back exactly as they were.
 - The game refuses a save whose parity bits are wrong. They are updated with every edit.
-- A save with edited gil, date, location, Brave and Faith loads in the game. Other edits have not been tried there, and the
-  editor allows combinations the game never would, such as equipment a job cannot wear. Try yours in an emulator first.
+- Every kind of edit was tried in the game, in the DuckStation emulator. The editor does allow combinations the game never
+  would, such as equipment a job cannot wear, so try yours in an emulator first.
 
 It opens raw 128 KB card images (`.mcd`, `.mcr`, `.mc`) and lists every FFT save on the card. More in the
 [wiki](https://github.com/aldirafa/FFTSaveEditNET/wiki).
