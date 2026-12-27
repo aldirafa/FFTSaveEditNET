@@ -69,8 +69,8 @@ No card at hand? Open `tests/FFTSaveEdit.Tests/Data/sample.mcd`.
 - Every save over a card first keeps the version it replaces next to it, as `<card>.<date>-<time>.bak`.
 - Bytes the editor does not know are written back exactly as they were.
 - The game refuses a save whose parity bits are wrong. They are updated with every edit.
-- A save with edited gil, date, location, Brave and Faith loads in the game. Other edits have not been tried there, and the
-  editor allows combinations the game never would, such as equipment a job cannot wear. Try yours in an emulator first.
+- Every kind of edit was tried in the game, in the DuckStation emulator. The editor does allow combinations the game never
+  would, such as equipment a job cannot wear, so try yours in an emulator first.
 
 It opens raw 128 KB card images (`.mcd`, `.mcr`, `.mc`) and lists every FFT save on the card. More in the
 [wiki](https://github.com/aldirafa/FFTSaveEditNET/wiki).

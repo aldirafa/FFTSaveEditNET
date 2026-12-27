@@ -22,6 +22,5 @@ to a backup and make the edits again with a newer build.
 
 ## What is not checked
 
-A save with edited war funds, date, location, Brave and Faith was loaded in DuckStation with *The Lion War of the Lions*
-and showed the new values. Other edits have not been tried in the game. The editor also allows values the game would never
-produce, such as equipment a job cannot wear. Try an edited card in an emulator, on a copy, before you rely on it.
+Every kind of edit was tried in DuckStation with *The Lion War of the Lions*, and the saves loaded. Not every combination of
+values was. The editor also allows some the game would never produce, such as equipment a job cannot wear. Try an edited card in an emulator, on a copy, before you rely on it.
