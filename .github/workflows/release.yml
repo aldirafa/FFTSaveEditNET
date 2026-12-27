@@ -1,0 +1,93 @@
+name: Release
+
+# Publishing a release on GitHub builds the apps and adds them to that release.
+# Pull requests that change the packaging, and manual runs, only build and start the apps.
+on:
+  release:
+    types: [published]
+  pull_request:
+    paths: [build.sh, .github/workflows/release.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+
+jobs:
+  build:
+    runs-on: macos-latest # the Mac apps can only be made on a Mac
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 10.0.x
+      - name: Check that the tag matches the version
+        if: github.event_name == 'release'
+        run: |
+          version=$(dotnet msbuild src/FFTSaveEdit/FFTSaveEdit.vbproj -getProperty:Version)
+          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "::error::The tag is $GITHUB_REF_NAME, but FFTSaveEdit.vbproj says $version. The tag has to be v$version."
+            exit 1
+          fi
+      - run: ./build.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: packages
+          path: |
+            artifacts/*.zip
+            artifacts/*.tar.gz
+          if-no-files-found: error
+
+  start:
+    name: Start on ${{ matrix.platform }}
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { platform: osx-arm64, os: macos-latest, app: "FFT Save Editor.app/Contents/MacOS/FFTSaveEdit" }
+          - { platform: win-x64, os: windows-latest, app: "FFT Save Editor/FFTSaveEdit.exe" }
+          - { platform: linux-x64, os: ubuntu-latest, app: "FFT Save Editor/FFTSaveEdit", with: xvfb-run -a }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: packages
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update -q && sudo apt-get install -qy xvfb libice6 libsm6 libfontconfig1
+      - name: Unpack
+        run: |
+          case ${{ matrix.platform }} in
+            linux-*) tar -xzf FFTSaveEditor-*-${{ matrix.platform }}.tar.gz ;;
+            *) unzip -q FFTSaveEditor-*-${{ matrix.platform }}.zip ;;
+          esac
+      - name: The app is still running after 15 seconds
+        run: |
+          ${{ matrix.with }} "./${{ matrix.app }}" &
+          app=$!
+          sleep 15
+          kill -0 $app
+          kill $app
+
+  attach:
+    needs: [build, start]
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: packages
+      - run: gh release upload "$GITHUB_REF_NAME" FFTSaveEditor-* --clobber
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}

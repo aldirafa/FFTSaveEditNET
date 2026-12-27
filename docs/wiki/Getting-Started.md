@@ -1,6 +1,18 @@
 # Getting started
 
-## Run the editor
+## Download the app
+
+Get the package for your computer from the [latest release](https://github.com/aldirafa/FFTSaveEditNET/releases/latest) and unpack it. It includes .NET, so nothing else
+has to be installed. The names are explained [below](#build-an-app).
+
+The apps are not signed with a paid developer account, so the system warns the first time:
+
+- **macOS:** open the app once and close the warning. Then go to **System Settings → Privacy & Security**, scroll down and
+  choose **Open Anyway**.
+- **Windows:** in the blue SmartScreen window choose **More info → Run anyway**.
+- **Linux:** start `FFTSaveEdit` in the unpacked folder.
+
+## Run it from the source
 
 You need the [.NET 10 SDK](https://dotnet.microsoft.com/download) or later. In the repository folder:
 

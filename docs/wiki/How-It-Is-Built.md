@@ -23,6 +23,16 @@ read and write the card.
 The icon is drawn in `src/FFTSaveEdit/Assets/app.svg`. After changing it, run `./icon.sh` on a Mac to make the other
 formats again. The version number is in `src/FFTSaveEdit/FFTSaveEdit.vbproj`; `build.sh` puts it in the package names.
 
+## Making a release
+
+1. Raise `<Version>` in `src/FFTSaveEdit/FFTSaveEdit.vbproj` and merge that to `main`.
+2. On GitHub, open [Releases](https://github.com/aldirafa/FFTSaveEditNET/releases) and choose **Draft a new release**. Create the tag `v` + that version, for example
+   `v0.1.0`, on `main`. Write the notes and publish.
+3. `release.yml` builds the packages, starts them on macOS, Windows and Linux, and adds them to the release.
+
+The workflow stops when the tag and the version differ. Pull requests that change `build.sh` or `release.yml` run the same
+build without publishing anything.
+
 ## Tests
 
 ```bash
